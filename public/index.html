@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAST SEEN: LEG DAY — your Hevy log, investigated</title>
+<meta name="description" content="Your Hevy log as a missing-persons board. Deadlift last seen 73 days ago. Calves wanted. Bench press is a person of interest. Then we rescue them.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='38' fill='%23c1272d'/%3E%3Ccircle cx='38' cy='38' r='12' fill='%23e86a6a'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#1d1917;--bg2:#26201c;--paper:#f3ecdd;--paper2:#e9dfc9;--ink:#211c18;--mut:#5c5348;
+--red:#c1272d;--red-d:#7c1d1d;--amber:#e0a63c;--cream:#f3ecdd;--dim:#b9ab95;--line:#3a322b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+ radial-gradient(1100px 500px at 50% -10%,#352b23 0%,transparent 60%),
+ radial-gradient(rgba(243,236,221,.05) 1px,transparent 1.4px) 0 0/22px 22px,
+ var(--bg);
+ color:var(--cream);font:16px/1.55 -apple-system,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 70px}
+h1,h2,h3,.serif{font-family:Georgia,"Iowan Old Style","Times New Roman",serif}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.kicker{letter-spacing:.28em;font-size:11px;font-weight:800;color:var(--amber);text-transform:uppercase}
+h1{font-size:clamp(38px,6.2vw,72px);line-height:.98;margin:8px 0 10px;letter-spacing:.01em}
+h1 .thin{color:var(--amber)}
+.sub{color:var(--dim);font-size:clamp(16px,2vw,19px);max-width:640px;margin:0}
+.stamp{border:3px solid var(--amber);color:var(--amber);font-weight:900;letter-spacing:.12em;
+ padding:10px 18px;border-radius:8px;transform:rotate(2deg);font-size:20px;white-space:nowrap;margin-top:14px}
+.stamp.red{border-color:var(--red);color:#ff7b7b}
+.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:26px 0 8px}
+.btn{appearance:none;border:0;cursor:pointer;font-weight:800;letter-spacing:.04em;border-radius:999px;
+ padding:13px 24px;font-size:15px;text-decoration:none;display:inline-block;transition:transform .12s,filter .12s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.07)}
+.btn.red{background:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:var(--cream);border:2px solid #574b3f}
+.btn.paper{background:var(--paper);color:var(--ink)}
+.who{color:var(--dim);font-size:14px}
+.who b{color:var(--cream)}
+.notice{border:1px dashed #6b5a43;color:#e6d3ab;background:rgba(224,166,60,.08);border-radius:12px;
+ padding:12px 16px;margin:18px 0 4px;font-size:14.5px}
+h2{font-size:clamp(26px,3.4vw,38px);margin:56px 0 4px}
+.h2sub{color:var(--dim);margin:0 0 22px;max-width:720px}
+.board{position:relative;margin-top:34px}
+.string{position:absolute;inset:0;width:100%;height:120px;pointer-events:none;z-index:3;overflow:visible}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:900px){.grid,.grid4{grid-template-columns:1fr 1fr}.string{display:none}}
+@media(max-width:600px){.grid,.grid2,.grid4{grid-template-columns:1fr}}
+.card{position:relative;background:linear-gradient(175deg,var(--paper),var(--paper2));color:var(--ink);
+ border-radius:6px;padding:30px 24px 22px;box-shadow:0 18px 34px rgba(0,0,0,.45),0 2px 0 rgba(0,0,0,.4);
+ display:flex;flex-direction:column;min-height:290px}
+.card:nth-child(3n+1){transform:rotate(-1.1deg)} .card:nth-child(3n+2){transform:rotate(.6deg) translateY(10px)}
+.card:nth-child(3n){transform:rotate(-.4deg)}
+.pin{position:absolute;top:-9px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;z-index:4;
+ background:radial-gradient(circle at 35% 30%,#ff8a8a,var(--red) 55%,#6d1216);box-shadow:0 3px 6px rgba(0,0,0,.55)}
+.tag{align-self:flex-end;border:2.5px solid var(--red);color:var(--red);font-weight:900;letter-spacing:.08em;
+ padding:2px 10px;border-radius:5px;font-size:13px;transform:rotate(1.5deg);text-transform:uppercase}
+.tag.amber{border-color:#a86f12;color:#a86f12}
+.card h3{font-size:30px;line-height:1.08;margin:12px 0 12px}
+.card p{margin:0 0 8px;color:#38302a;font-size:16.5px}
+.card .big{font-size:19px;color:var(--ink)}
+.card .foot{margin-top:auto;border-top:1.5px solid #c9bda2;padding-top:12px;color:var(--red-d);
+ font-weight:800;letter-spacing:.05em;font-size:13.5px;text-transform:uppercase}
+.days{font-family:Georgia,serif;font-size:56px;font-weight:700;line-height:1;color:var(--red-d)}
+.days small{font-size:15px;letter-spacing:.14em;color:var(--mut);font-family:inherit}
+.mini{min-height:0;padding:24px 20px 18px}
+.mini h3{font-size:22px}
+.evidence{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:900px){.evidence{grid-template-columns:1fr 1fr}}
+.ev{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px}
+.ev .n{font-family:Georgia,serif;font-size:44px;line-height:1;color:var(--amber)}
+.ev .l{color:var(--dim);font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;margin-top:8px;font-weight:700}
+.ev .c{color:#d8cbb2;font-size:14.5px;margin-top:8px}
+.rescue{background:linear-gradient(175deg,var(--paper),var(--paper2));color:var(--ink);border-radius:16px;
+ padding:30px;margin-top:22px;box-shadow:0 22px 44px rgba(0,0,0,.5)}
+.rescue h3{font-size:clamp(24px,3vw,34px);margin:6px 0 6px;line-height:1.15}
+.rk{color:var(--red);font-weight:900;letter-spacing:.14em;font-size:14px}
+table{width:100%;border-collapse:collapse;margin:18px 0 6px;font-size:15.5px}
+th{text-align:left;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);
+ border-bottom:2px solid #c9bda2;padding:8px 8px}
+td{padding:12px 8px;border-bottom:1px solid #d8cbb0;vertical-align:top}
+td b{font-family:Georgia,serif;font-size:17px}
+.pill{display:inline-block;background:#eadfc6;border:1px solid #cbbc9c;border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:700;color:#6a5a3e}
+.fine{color:var(--mut);font-size:13.5px;max-width:760px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:20px}
+footer{margin-top:70px;border-top:1px solid var(--line);padding-top:22px;color:var(--dim);font-size:14px;
+ display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:700px){footer{grid-template-columns:1fr} table{font-size:14px} .hideS{display:none}}
+dialog{border:0;border-radius:16px;background:var(--paper);color:var(--ink);max-width:560px;width:92vw;padding:28px;
+ box-shadow:0 30px 80px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(10,8,7,.72)}
+dialog h3{font-size:26px;margin:0 0 10px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(90px);background:var(--paper);
+ color:var(--ink);font-weight:700;padding:14px 22px;border-radius:999px;box-shadow:0 16px 40px rgba(0,0,0,.5);
+ transition:transform .25s;z-index:50;max-width:92vw;text-align:center}
+.toast.on{transform:translateX(-50%)}
+.loading{color:var(--dim);padding:40px 0;font-size:18px}
+a{color:var(--amber)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="kicker">Case file · Hevy Labs</div>
+      <h1>LAST SEEN:<br><span class="thin">LEG DAY</span></h1>
+      <p class="sub">Your Hevy log, investigated. Every joke is evidence — computed from your own
+      training history, and only yours.</p>
+    </div>
+    <div class="stamp" id="stamp">CASE OPEN</div>
+  </header>
+
+  <div class="bar">
+    <a class="btn red" id="connectBtn" href="/api/auth">Connect Hevy</a>
+    <button class="btn ghost" id="demoBtn" type="button">See the demo case</button>
+    <button class="btn ghost" id="posterBtn" type="button">Download wanted poster</button>
+    <span class="who" id="who"></span>
+  </div>
+  <div id="notice"></div>
+  <main id="app"><p class="loading">Pinning evidence to the board…</p></main>
+
+  <footer>
+    <div><b style="color:var(--cream)">How the investigation works</b><br>
+      Cold cases are exercises you used to do regularly (at least twice) and haven't logged in
+      21+ days. Wanted muscles haven't been a primary target in 14+ days. Rescue loads are
+      65–75% of your last logged top set, depending on how long they've been missing.
+      Deterministic maths, no AI at runtime, no leaderboard, no comparison to anyone else.</div>
+    <div><b style="color:var(--cream)">Your data</b><br>
+      No database. Your Hevy tokens live in one encrypted, http-only cookie in your browser;
+      workouts are read, investigated, and forgotten. We ask for read access to workouts and
+      exercises, plus permission to create the rescue routine — which is only ever written
+      after you confirm it. Not medical or coaching advice; skip anything that hurts.<br><br>
+      <a href="/api/logout" id="logout" style="display:none">Disconnect Hevy</a></div>
+  </footer>
+</div>
+
+<dialog id="confirm">
+  <h3>Authorise the rescue?</h3>
+  <p id="confirmText"></p>
+  <p class="fine">This creates one new routine in your Hevy account. It changes nothing else,
+  deletes nothing, and you can edit or delete it in Hevy whenever you like. Warm up first.
+  They've been out there a while.</p>
+  <div class="row">
+    <button class="btn red" id="confirmYes" type="button">Yes, write it to Hevy</button>
+    <button class="btn ghost" id="confirmNo" type="button" style="color:var(--ink);border-color:#b7a888">Not yet</button>
+  </div>
+</dialog>
+<div class="toast" id="toast"></div>
+<script src="/logic.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
